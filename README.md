@@ -28,7 +28,7 @@ The repository will be organized as follows:
 │   ├── input           # Raw data files (provided by the WKGPI Team) (input data).
 │   └── output          # Intermediate outputs for analysis (intermediate data).
 ├── analysis/           # Report ready figures and scripts.
-│   ├── figs            # Directory that hosts the /final generated plot (generated outputs).
+│   ├── figs            # Directory that hosts the final generated plots (generated outputs).
 │   ├── source          # Scripts for analysis and plotting (code) including 00-main.R script.
 ├── R/                  # Custom R functions (code).
 ├── documentation/      # Reproducibility documentation (extended README version).
