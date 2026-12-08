@@ -76,7 +76,7 @@ in accordance with ACLED's terms of use. Both the raw files in
 gitignored. Figures 5a, 5b and 6 (`analysis/source/03-demonstration.R`) 
 depend on it. To reproduce them:
 
-1. Register at [acleddata.com](https://acleddata.com) and download:
+1. Register a user account at [acleddata.com](https://acleddata.com) and download:
    - the [number of demonstration events by country-year](https://acleddata.com/aggregated/number-demonstration-events-country-year) file;
    - the [regional aggregated data](https://acleddata.com/aggregated/aggregated-data-(your-region)) files for every region.
 2. Save them in `data-raw/input/acled/`. The file names expected by 
