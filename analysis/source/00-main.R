@@ -17,25 +17,46 @@ pkgload::load_all(here()) # load project functions in R/
 
 # source-scripts ---------------------------------------------------------
 
-# Defining all the folders that contain the scripts to be sourced
-dirs <- c(
-  here("data-raw", "source"), # Data Cleaning Scripts (optional)
-  here("analysis", "source") # Data Analysis scripts
-)
+# the cleaned data already ships in data/, so rebuilding it from the raw
+# inputs (which are not tracked by Git) is optional; set to FALSE to skip
+rebuild_data <- dir.exists(here("data-raw", "input"))
 
-
-# helper fun to source every .R/.r file in a directory
-# this will run the scripts in the right order lovated at both
-# data-raw/source and analysis/source directories
-safe_source_all <- function(dir, exclude = "00-main.R") { ## Prevent sourcing this file (00-main.R) 
+safe_source_all <- function(dir, exclude = character()) {
   scripts <- list.files(
     path       = dir,
     pattern    = "\\.[Rr]$",
     full.names = TRUE
   )
-  scripts <- scripts[basename(scripts) != exclude]
+  # 00-main.R lives in analysis/source and would otherwise source itself
+  scripts <- scripts[!basename(scripts) %in% c("00-main.R", exclude)]
   invisible(lapply(scripts, source))
 }
 
-# Source all scripts in the specified directories
-invisible(lapply(dirs, safe_source_all))
+# ACLED's terms of use do not allow redistributing its data, so users must
+# download it themselves (see README); without it, the ACLED steps are skipped
+has_acled_input <- dir.exists(here("data-raw", "input", "acled"))
+
+if (rebuild_data) {
+  if (!has_acled_input) {
+    message("ACLED raw data not found in data-raw/input/acled: skipping acled.R.")
+  }
+
+  safe_source_all(
+    here("data-raw", "source"),
+    exclude = if (!has_acled_input) "acled.R"
+  )
+}
+
+# checked only after data-raw/source runs, since acled.R creates these files
+has_acled_data <- all(
+  file.exists(here("data-raw", "output", c("acled.csv", "acled_regional.csv")))
+)
+
+if (!has_acled_data) {
+  message("ACLED data not found in data-raw/output: skipping 03-demonstration.R (Figures 5a, 5b and 6).")
+}
+
+safe_source_all(
+  here("analysis", "source"),
+  exclude = if (!has_acled_data) "03-demonstration.R"
+)
