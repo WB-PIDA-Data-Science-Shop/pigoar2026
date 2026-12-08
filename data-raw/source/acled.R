@@ -20,6 +20,10 @@ acled_raw <- read_excel(
 # granular data for each region
 # available at: https://acleddata.com/aggregated/aggregated-data-(your-region)
 # accessed 11/21/2025
+# ERRATA: the Europe & Central Asia file is dated 2025-11-08, so this pattern
+# silently excludes it and ECA is missing from acled_regional and from
+# Figures 5a, 5b and 6 of the published report. Kept as-is so the pipeline
+# reproduces the published figures.
 acled_regional_raw <- fs::dir_ls(
   here("data-raw", "input", "acled"),
   pattern = "*2025-11-01.xlsx$"
@@ -39,17 +43,6 @@ acled <- acled_raw |>
   left_join(
     cliaretl::wb_income_and_region,
     by = c("country_code")
-  ) |> 
-  mutate(
-        income_group = fct_relevel(
-            income_group,
-            c(
-                "Low income",
-                "Lower middle income",
-                "Upper middle income",
-                "High income"
-            )
-        )
   )
 
 acled_regional <- acled_regional_raw |>
@@ -66,18 +59,9 @@ acled_regional <- acled_regional_raw |>
   left_join(
     cliaretl::wb_income_and_region,
     by = c("country_code")
-  ) |> 
-  mutate(
-        income_group = fct_relevel(
-            income_group,
-            c(
-                "Low income",
-                "Lower middle income",
-                "Upper middle income",
-                "High income"
-            )
-        )
   )
 
-usethis::use_data(acled, overwrite = TRUE)
-usethis::use_data(acled_regional, overwrite = TRUE)
+# written to data-raw/output rather than data/ via use_data(): ACLED's terms of
+# use do not allow redistributing its data, so it must not ship with the package
+readr::write_csv(acled, here("data-raw", "output", "acled.csv"))
+readr::write_csv(acled_regional, here("data-raw", "output", "acled_regional.csv"))

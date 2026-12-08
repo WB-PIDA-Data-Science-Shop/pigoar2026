@@ -5,3 +5,6 @@
 figures
 data-raw/input
 .Renviron
+
+# ACLED terms of use do not allow redistributing its data (see README)
+data-raw/output/acled*.csv

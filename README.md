@@ -71,8 +71,10 @@ without the raw inputs.
 
 **ACLED:** Data from the Armed Conflict Location & Event Data Project (ACLED) 
 is not included in this repository, neither as raw input nor as cleaned data, 
-in accordance with ACLED's terms of use. Figures 5a, 5b and 6 
-(`analysis/source/03-demonstration.R`) depend on it. To reproduce them:
+in accordance with ACLED's terms of use. Both the raw files in 
+`data-raw/input/acled/` and the cleaned CSVs in `data-raw/output/` are 
+gitignored. Figures 5a, 5b and 6 (`analysis/source/03-demonstration.R`) 
+depend on it. To reproduce them:
 
 1. Register at [acleddata.com](https://acleddata.com) and download:
    - the [number of demonstration events by country-year](https://acleddata.com/aggregated/number-demonstration-events-country-year) file;
@@ -80,9 +82,16 @@ in accordance with ACLED's terms of use. Figures 5a, 5b and 6
 2. Save them in `data-raw/input/acled/`. The file names expected by 
    `data-raw/source/acled.R` reflect the versions used in the report 
    (accessed November 2025); update them if you download a newer release.
-3. Run `data-raw/source/acled.R` to build the `acled` and `acled_regional` datasets.
+3. Run `data-raw/source/acled.R`. It writes the cleaned data to 
+   `data-raw/output/acled.csv` and `data-raw/output/acled_regional.csv` 
+   (~160 MB), which `03-demonstration.R` reads.
 
 Results obtained with a newer ACLED release may differ from the published figures.
+
+**Errata:** `acled.R` only reads regional files dated `2025-11-01`, but the 
+Europe & Central Asia file is dated `2025-11-08`. Europe & Central Asia is 
+therefore missing from Figures 5a, 5b and 6 in the published report. The code 
+is kept as-is so the pipeline reproduces the published figures.
 
 ## Installations for Replication
 
@@ -114,11 +123,12 @@ a. **Data Transformation:** If `data-raw/input/` exists, the script sources
    from the raw inputs provided by the WKGPI team. Otherwise this step is 
    skipped and the cleaned data already in `data/` is used. To skip it even 
    when the inputs are present, set `rebuild_data <- FALSE` in `00-main.R`. 
-   `acled.R` is skipped if `data-raw/input/acled/` does not exist.
+   `acled.R` is skipped if `data-raw/input/acled/` does not exist; it writes 
+   to `data-raw/output/` rather than `data/`.
 
 b. **Data Analysis & Visualization:** The script sources every script in 
    `analysis/source/` in numerical order. `03-demonstration.R` 
-   (Figures 5a, 5b and 6) is skipped, with a message, if the ACLED datasets 
-   are not in `data/` (see [Data Availability](#data-availability)). 
+   (Figures 5a, 5b and 6) is skipped, with a message, if the ACLED CSVs 
+   are not in `data-raw/output/` (see [Data Availability](#data-availability)). 
    Verify that each plot in `analysis/figs/final/` matches the corresponding 
    figure in the PIGO Annual Review 2026.

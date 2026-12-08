@@ -19,7 +19,19 @@ theme_set(
 )
 
 # read-in data -----------------------------------------------------------
-acled_events <- pigoar2026::acled |>
+# ACLED data is not shipped with the package (see README): it is read from the
+# outputs of data-raw/source/acled.R instead of lazy-loaded from data/
+acled <- readr::read_csv(
+    here("data-raw", "output", "acled.csv"),
+    show_col_types = FALSE
+)
+
+acled_regional <- readr::read_csv(
+    here("data-raw", "output", "acled_regional.csv"),
+    show_col_types = FALSE
+)
+
+acled_events <- acled |>
     inner_join(
         wdi_indicators,
         by = c("country_code", "year")
@@ -28,7 +40,7 @@ acled_events <- pigoar2026::acled |>
         between(year, 2020, 2024)
     )
 
-acled_demonstrations_regional <- pigoar2026::acled_regional |>
+acled_demonstrations_regional <- acled_regional |>
     filter(
         between(year, 2020, 2024) &
             event_type %in% c("Protests", "Riots")
@@ -57,7 +69,7 @@ acled_demonstrations_regional <- pigoar2026::acled_regional |>
         )
     )
 
-acled_regional_summary <- pigoar2026::acled_regional |>
+acled_regional_summary <- acled_regional |>
     filter(
         year %in% c(2020:2024) & event_type %in% c("Protests", "Riots")
     ) |>

@@ -49,11 +49,11 @@ if (rebuild_data) {
 
 # checked only after data-raw/source runs, since acled.R creates these files
 has_acled_data <- all(
-  file.exists(here("data", c("acled.rda", "acled_regional.rda")))
+  file.exists(here("data-raw", "output", c("acled.csv", "acled_regional.csv")))
 )
 
 if (!has_acled_data) {
-  message("ACLED data not found in data/: skipping 03-demonstration.R (Figures 5a, 5b and 6).")
+  message("ACLED data not found in data-raw/output: skipping 03-demonstration.R (Figures 5a, 5b and 6).")
 }
 
 safe_source_all(
