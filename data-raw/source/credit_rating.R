@@ -1,5 +1,5 @@
 ## code to prepare `credit_rating` dataset goes here
-## access date: 12/17/2025
+## access date: 12/21/2026
 
 credit_rating_raw <- get_data360_api(
   "WEF_TTDI",
@@ -9,7 +9,7 @@ credit_rating_raw <- get_data360_api(
 
 credit_rating <- credit_rating_raw |> 
   filter(
-    COMP_BREAKDOWN_1 == "WEF_TTDI_VAL"
+    UNIT_MEASURE == "IX"
   ) |> 
   pivot_data360() |> 
   rename(

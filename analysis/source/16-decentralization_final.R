@@ -394,7 +394,7 @@ pull_indicator <- function(ind_id) {
     breakdown    = "subnational",
     returnFields = c(
       "CountryName", "DHS_CountryCode",
-      "SurveyYear", "SurveyYearLabel",
+      "SurveyId", "SurveyYear", "SurveyYearLabel",
       "CharacteristicLabel",
       "Value", "IsTotal"
     )
@@ -414,6 +414,8 @@ raw %>%
 # --- 4. Clean data ----------------------------------------------------------
 df <- raw %>%
   filter(IsTotal == 0, !is.na(Value)) %>%
+  # Use the Nigeria 2024 DHS instead of the 2025 DHS for reproducibility
+  filter(SurveyId != "NG2025DHS") %>%
   mutate(Value = as.numeric(Value)) %>%
   # Keep only the most recent survey per country × indicator
   group_by(DHS_CountryCode, IndicatorId) %>%
@@ -550,8 +552,12 @@ ggsave( "analysis/figs/final/fig_25_subnational_gov_public_debt.png",
 # ============================================================================
 # FIGURE 26 — Procurement delays and dismissals in Brazilian municipalities
 # ============================================================================
-load("data-raw/input/decentralization/rais_mun.rda")
-load("data-raw/input/decentralization/mides.rda")
+
+#Load data (lazy load)
+rais_mun <- rais_mun 
+
+mides <- mides 
+
 theme_set(
   theme_minimal()
 )
