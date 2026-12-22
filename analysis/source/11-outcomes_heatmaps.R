@@ -71,7 +71,7 @@ wdi_outcomes <- cliaretl::wdi_indicators |>
   summarise( 
     # gni_per_capita = mean(log(wdi_nygnppcapkd), na.rm = TRUE),
     poverty_gap_215 = mean(wdi_sipovlmicgp, na.rm = TRUE),
-    gdp_pc= mean(wdi_nygdppcapppkd, na.rm = TRUE) # Repacing GNI
+    gdp_pc = mean(wdi_nygdppcapppkd, na.rm = TRUE) # Repacing GNI
     # gdp_growth = mean(wdi_nygdpmktpkdzg, na.rm = TRUE),
     # unemployment_rate = mean(wdi_sluemtotlnezs, na.rm = TRUE)
   )
@@ -139,8 +139,6 @@ outcomes <- c(
   "Credit Rating" = "credit_rating_mean",
   "GDP per capita (current US$)" = "gdp_pc",
   "Poverty Gap ($2.15 a day)" = "poverty_gap_215",
-  # "Annual GDP Growth" = "gdp_growth",
-  # "Unemployment rate" = "unemployment_rate",
   "Labor income" = "labor_income"
 ) |> 
   tibble::enframe(
@@ -154,7 +152,6 @@ cartesian_product <- tidyr::crossing(
 ) |>
   left_join(institutional_clusters) |> 
   left_join(outcomes)
-
 
 # correlation heatmap: institutional clusters x outcomes ------------------
 
